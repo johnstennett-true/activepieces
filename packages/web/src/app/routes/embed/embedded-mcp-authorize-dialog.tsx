@@ -99,7 +99,7 @@ export const EmbeddedMcpAuthorizeDialog = () => {
           </DialogTitle>
           <DialogDescription className="text-center">
             <span className="font-semibold text-foreground">{clientName}</span>{' '}
-            {t('wants to connect to your Activepieces account')}
+            {t('wants to connect to your Workr account')}
           </DialogDescription>
         </DialogHeader>
 

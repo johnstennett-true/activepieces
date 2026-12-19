@@ -42,7 +42,7 @@ const ApiKeysPage = () => {
   return (
     <CenteredPage
       title={t('API Keys')}
-      description={t('Manage API keys to access Activepieces APIs.')}
+      description={t('Manage API keys to access Workr APIs.')}
       actions={
         <NewApiKeyDialog onCreate={() => refetch()}>
           <AnimatedIconButton icon={PlusIcon} iconSize={16} size="sm">

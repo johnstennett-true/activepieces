@@ -312,7 +312,7 @@ export function ConversationList({
         <div className="shrink-0 border-t px-4 py-3">
           <p className="flex items-start gap-1.5 text-xs leading-snug text-muted-foreground">
             <ArrowUpRight size={14} className="mt-px shrink-0" />
-            {t('Open on desktop for the full Activepieces experience.')}
+            {t('Open on desktop for the full Workr experience.')}
           </p>
         </div>
       )}
