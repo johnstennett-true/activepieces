@@ -7,6 +7,7 @@ export enum UserIdentityProvider {
     GOOGLE = 'GOOGLE',
     SAML = 'SAML',
     JWT = 'JWT',
+    FIREBASE = 'FIREBASE',
 }
 export const UserIdentity = z.object({
     ...BaseModelSchema,

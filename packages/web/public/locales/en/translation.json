@@ -3091,5 +3091,18 @@
   "Forward every audit event we emit to a webhook, then handle it in a flow.": "Forward every audit event we emit to a webhook, then handle it in a flow.",
   "Not included in your plan": "Not included in your plan",
   "Included in the {tier} plan": "Included in the {tier} plan",
-  "Opened a paid admin page": "Opened a paid admin page"
+  "Opened a paid admin page": "Opened a paid admin page",
+  "firebaseAuth.exchangeFailed": "We couldn't sign you in. If you're new here, ask an admin to invite you.",
+  "firebaseAuth.verificationResent": "Verification email sent again.",
+  "firebaseAuth.notVerifiedYet": "Your email isn't verified yet. Open the link in the email we sent, then try again.",
+  "firebaseAuth.checkInbox": "We sent a verification link to {email}. Open it, then come back and continue.",
+  "firebaseAuth.iVerified": "I've verified my email",
+  "firebaseAuth.resendVerification": "Resend verification email",
+  "firebaseAuth.resetSent": "If an account exists for that email, a password reset link is on its way.",
+  "firebaseAuth.invalidCredentials": "Incorrect email or password.",
+  "firebaseAuth.emailInUse": "An account with this email already exists. Sign in instead.",
+  "firebaseAuth.weakPassword": "Password must be at least 6 characters.",
+  "firebaseAuth.popupClosed": "The sign-in window was closed before finishing.",
+  "firebaseAuth.tooManyRequests": "Too many attempts. Wait a moment and try again.",
+  "firebaseAuth.genericError": "Something went wrong signing you in. Please try again."
 }

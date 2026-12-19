@@ -1,4 +1,4 @@
-import { isNil } from '@activepieces/core-utils'
+import { ActivepiecesError, ErrorCode, isNil } from '@activepieces/core-utils'
 import { ApplicationEventName, attributionUtils, CompleteSignUpRequest, PrincipalType, SignInRequest, SignUpMethod, SignUpRequest, SwitchPlatformRequest, TelemetryEventName, UserIdentityProvider } from '@activepieces/shared'
 import { FastifyRequest } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
@@ -13,6 +13,7 @@ import { telemetry } from '../helper/telemetry.utils'
 import { platformUtils } from '../platform/platform.utils'
 import { userService } from '../user/user-service'
 import { authenticationService } from './authentication.service'
+import { firebaseAuth } from './firebase/firebase-auth'
 import { turnstile } from './lib/turnstile'
 import { passwordlessAuthService } from './passwordless-auth.service'
 
@@ -20,7 +21,7 @@ export const authenticationController: FastifyPluginAsyncZod = async (
     app,
 ) => {
     app.post('/sign-up', SignUpRequestOptions, async (request) => {
-
+        assertPasswordAuthIsEnabled()
         const platformId = await platformUtils.getPlatformIdForRequest(request)
         await turnstile.assertSolved({
             token: request.body.captchaToken,
@@ -58,7 +59,7 @@ export const authenticationController: FastifyPluginAsyncZod = async (
     })
 
     app.post('/sign-in', SignInRequestOptions, async (request) => {
-
+        assertPasswordAuthIsEnabled()
         const predefinedPlatformId = await platformUtils.getPlatformIdForRequest(request)
         const { response, signedUp } = await authenticationService(request.log).signInWithPassword({
             email: request.body.email,
@@ -179,6 +180,15 @@ const CompleteSignUpRequestOptions = {
     schema: {
         body: CompleteSignUpRequest,
     },
+}
+
+function assertPasswordAuthIsEnabled(): void {
+    if (firebaseAuth.isConfigured()) {
+        throw new ActivepiecesError({
+            code: ErrorCode.EMAIL_AUTH_DISABLED,
+            params: {},
+        })
+    }
 }
 
 function clientIp(request: FastifyRequest): string {

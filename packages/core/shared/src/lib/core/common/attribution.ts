@@ -73,6 +73,7 @@ export enum SignUpMethod {
     GOOGLE = 'google',
     SAML = 'saml',
     JWT = 'jwt',
+    FIREBASE = 'firebase',
 }
 
 // Any provider whose identity lands in onboarding finishes at /complete-sign-up,
@@ -89,5 +90,7 @@ function signUpMethodFromProvider({ provider }: { provider: UserIdentityProvider
             return SignUpMethod.SAML
         case UserIdentityProvider.JWT:
             return SignUpMethod.JWT
+        case UserIdentityProvider.FIREBASE:
+            return SignUpMethod.FIREBASE
     }
 }

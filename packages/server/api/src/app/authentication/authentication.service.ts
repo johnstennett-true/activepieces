@@ -64,7 +64,7 @@ export const authenticationService = (log: FastifyBaseLogger) => ({
         }
 
         const hasInvitations = await userInvitationsService(log).hasAnyAcceptedInvitationsForEmail({ email: params.email })
-        const isFederatedProvider = params.provider === UserIdentityProvider.GOOGLE || params.provider === UserIdentityProvider.JWT || params.provider === UserIdentityProvider.SAML
+        const isFederatedProvider = params.provider === UserIdentityProvider.GOOGLE || params.provider === UserIdentityProvider.JWT || params.provider === UserIdentityProvider.SAML || params.provider === UserIdentityProvider.FIREBASE
         const userIdentity = await userIdentityService(log).create({
             ...params,
             verified: hasInvitations || isFederatedProvider,

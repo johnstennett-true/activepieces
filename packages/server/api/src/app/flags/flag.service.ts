@@ -4,6 +4,7 @@ import { ApEdition, ApFlagId, ExecutionMode, Flag } from '@activepieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { In } from 'typeorm'
+import { firebaseAuth } from '../authentication/firebase/firebase-auth'
 import { turnstile } from '../authentication/lib/turnstile'
 import { repoFactory } from '../core/db/repo-factory'
 import { federatedAuthnService } from '../ee/authentication/federated-authn/federated-authn-service'
@@ -148,7 +149,13 @@ export const flagService = (log: FastifyBaseLogger) => ({
             },
             {
                 id: ApFlagId.EMAIL_AUTH_ENABLED,
-                value: true,
+                value: !firebaseAuth.isConfigured(),
+                created,
+                updated,
+            },
+            {
+                id: ApFlagId.FIREBASE_AUTH_CONFIG,
+                value: firebaseAuth.getConfig(),
                 created,
                 updated,
             },

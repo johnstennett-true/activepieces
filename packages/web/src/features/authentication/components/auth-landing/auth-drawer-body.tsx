@@ -1,6 +1,7 @@
 import { ErrorCode, isNil } from '@activepieces/core-utils';
 import {
   ApFlagId,
+  FirebaseAuthConfig,
   CreateOtpRequestBody,
   MAX_FULL_NAME_LENGTH,
   OtpType,
@@ -55,6 +56,7 @@ import { useRedirectAfterLogin } from '@/lib/navigation-utils';
 import { cn } from '@/lib/utils';
 
 import { CheckEmailNote } from '../check-email-note';
+import { FirebaseLogin } from '../firebase-login';
 import { SamlLoginForm } from '../saml-login-form';
 import { SignInForm } from '../sign-in-form';
 import { SignUpForm } from '../sign-up-form';
@@ -212,6 +214,10 @@ function AuthStep({
   const { data: emailAuthEnabledFlag } = flagsHooks.useFlag<boolean>(
     ApFlagId.EMAIL_AUTH_ENABLED,
   );
+  const { data: firebaseConfig } =
+    flagsHooks.useFlag<FirebaseAuthConfig | null>(
+      ApFlagId.FIREBASE_AUTH_CONFIG,
+    );
   const { data: userCreated } = flagsHooks.useFlag<boolean>(
     ApFlagId.USER_CREATED,
   );
@@ -269,6 +275,21 @@ function AuthStep({
           subtitle={t('This names your workspace and how we greet you.')}
         />
         <NameStep onSessionRejected={abandonOnboarding} />
+      </DrawerShell>
+    );
+  }
+
+  if (!isNil(firebaseConfig)) {
+    return (
+      <DrawerShell>
+        <Heading
+          title={
+            effectiveMode === 'signup'
+              ? t('Create your account')
+              : t('Welcome back')
+          }
+        />
+        <FirebaseLogin config={firebaseConfig} initialMode={effectiveMode} />
       </DrawerShell>
     );
   }

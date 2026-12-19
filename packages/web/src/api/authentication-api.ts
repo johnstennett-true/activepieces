@@ -9,6 +9,7 @@ import {
   AuthenticationResponse,
   ClaimTokenRequest,
   FederatedAuthnLoginResponse,
+  FirebaseSignInRequest,
   SignInRequest,
   SignUpRequest,
   SwitchPlatformRequest,
@@ -23,6 +24,12 @@ export const authenticationApi = {
   signIn(request: SignInRequest) {
     return api.post<AuthenticationResponse>(
       '/v1/authentication/sign-in',
+      request,
+    );
+  },
+  firebaseSignIn(request: FirebaseSignInRequest) {
+    return api.post<AuthenticationResponse>(
+      '/v1/authentication/firebase/sign-in',
       request,
     );
   },
